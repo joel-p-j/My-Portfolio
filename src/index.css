@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light Mode - Clean & Soft */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-card: #ffffff;
+  
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-accent: #8b5cf6;  /* Violet 500 */
+  
+  --border-color: #e2e8f0;
+  
+  --accent: #8b5cf6;       /* Violet 500 */
+  --accent-hover: #7c3aed; /* Violet 600 */
+  
+  --hero-gradient: linear-gradient(135deg, #f5f3ff 0%, #ffffff 100%); /* Soft Violet tint */
+}
+
+.dark {
+  /* Dark Mode - Smooth & Deep (No harsh blacks) */
+  --bg-primary: #0a0e1a;   /* Dark Navy */
+  --bg-secondary: #141824; /* Dark Blue-Black */
+  --bg-card: #1a1f33;      /* Dark Card Background */
+  
+  --text-primary: #f1f5f9; /* Slate 100 */
+  --text-secondary: #94a3b8; /* Slate 400 */
+  --text-accent: #a78bfa;  /* Violet 400 */
+  
+  --border-color: #2d3149; /* Darker border */
+  
+  --accent: #a78bfa;       /* Violet 400 */
+  --accent-hover: #8b5cf6; /* Violet 500 */
+
+  --hero-gradient: linear-gradient(135deg, #0a0e1a 0%, #141824 100%);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Outfit', 'Inter', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary); 
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-secondary); 
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent); 
+}
+
+@layer utilities {
+    .glass {
+        @apply backdrop-blur-md bg-white/70 dark:bg-slate-900/70 border border-white/20 dark:border-slate-700/50 shadow-sm;
+    }
+}
